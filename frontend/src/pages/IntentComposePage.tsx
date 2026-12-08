@@ -678,6 +678,7 @@ function IntentComposePageContent() {
             {displayedIntent?.source && (
               <IntentDraftSource
                 projectId={projectId!}
+                intentId={intentId!}
                 project={project}
                 source={displayedIntent.source}
                 selectedIssue={routeState?.sourceIssue}
