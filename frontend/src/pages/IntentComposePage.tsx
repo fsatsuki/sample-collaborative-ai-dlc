@@ -606,6 +606,7 @@ function IntentComposePageContent() {
 
         <IntentWizardProgress
           step={wizardStep}
+          focusOnMount={routeState?.wizardStep === 1 || routeState?.wizardStep === 2}
           onStepClick={setWizardStep}
           disabled={starting || advancing || savingGit}
         />
