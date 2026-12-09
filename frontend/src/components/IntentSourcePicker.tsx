@@ -125,6 +125,7 @@ export function IntentSourcePicker({ project, selected, disabled = false, onSele
   // sub-task level can have children. Discovery items are joined by links.
   const canExpand = (issue: TrackerIssue) => {
     if (!hierarchy) return false;
+    if (!isDiscovery && typeof issue.hasChildren === 'boolean') return issue.hasChildren;
     if (hierarchy === 'parent') return true;
     // Foreign linked issues can be selected, but their own links are outside
     // the space's delegation. Project IDs survive Jira key renames.
